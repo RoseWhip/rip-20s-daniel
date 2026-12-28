@@ -692,8 +692,8 @@ a:focus-visible {
 ========================= */
 
 .toast {
-    position: fixed;
-    bottom: 25px;
+    position: absolute;
+    top: 110px;
     left: 50%;
     transform: translate(-50%, -20px);
 
@@ -791,4 +791,8 @@ a:focus-visible {
     .toast {
         transition: none;
     }
+}
+
+#wall {
+    scroll-margin-top: 80px;
 }

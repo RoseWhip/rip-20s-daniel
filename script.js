@@ -108,16 +108,28 @@ form.addEventListener('submit', async event => {
       photoUrl = db.storage.from(BUCKET).getPublicUrl(photoPath).data.publicUrl;
     }
     status('Saving your tribute…');
-    showToast(
-        "✧   ✝   ✧",
-        "Mesajul tău se salvează..."
-    );
     const { error: insertError } = await db.from('wishes').insert({
       name, relation: relation || null, message, photo_url: photoUrl
     });
     if (insertError) throw insertError;
     form.reset(); resetPreview();
     status('Mesajul tău a fost trimis! Acesta va apărea după aprobare.');
+    
+    showToast(
+        "MULȚUMIM",
+        "Mesajul tău a fost salvat. Va apărea după aprobare"
+    );
+
+    // Smooth scroll to the birthday wall
+    document.getElementById('wall scroll-reveal').scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        block: 'start'
+    });
+
+
+
     await loadWishes();
   } catch (error) {
     // The uploaded file may remain orphaned if the database insert fails;
@@ -133,11 +145,6 @@ async function initialize() {
     const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
     db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     await loadWishes();
-
-    showToast(
-        "MULȚUMIM",
-        "Mesajul tău a fost salvat. Va apărea după aprobare"
-    );
 
     status('Nu este necesară înregistrarea. Mesajul tău va apărea după aprobare.');
   } catch (error) { console.error(error); status('Could not load wishes. Check your Supabase settings and connection.'); }
@@ -166,7 +173,7 @@ function showToast(title, message) {
     toast.classList.add("show");
 
     toastTimeout = setTimeout(() => {
-        hideToast();
+       hideToast();
     }, 4000);
 }
 
