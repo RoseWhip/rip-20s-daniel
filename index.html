@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#292d30" />
+    <title>RIP 20s | Daniel's 30th birthday</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="tribute-header">
+            <a class="eyebrow" href="#tribute" style="text-decoration: none !important;">Lasă o urare pentru ziua lui Daniel ↓ <span></span></a>
+            <span class="header-date">5 January 2027</span>
+    </div>
+    <header class="hero fade-in delay-1" id="top">
+      <div class="eyebrow">IN LOVING MEMORY OF HIS TWENTIES</div>
+      <div class="eyebrow">Adio tinerețe</div>
+      <div class="stone-portrait fade-in delay-2">
+        <img src="./images/daniel-bday.jpg" alt="Daniel's portrait">
+        </div>
+      <h1 class="delay-3">DANIEL</h1>
+      <p class="years">1997 <span>-</span> 2027</p>
+      <p class="turning"><h3>HERE LIE HIS TWENTIES · FOREVER YOUNG(ISH)</h3><h3>ÎNCĂ TÂNĂR (PÂNĂ ÎL DOARE SPATELE)</h3></p>
+      <div class="divider"><h3>✧ &nbsp; ✝ &nbsp; ✧</h3></div>
+      <p class="intro">
+        În memoria anilor tinereții lui Daniel, anii 20: au fost haotici, au fost frumoși și uneori a luat decizii discutabile la 3 dimineața. 
+        <br />Odihnească-se în pace! 
+      </p>
+      <!--<a class="cta" href="#tribute">Lasă o urare pentru ziua lui Daniel <span></span></a>-->
+    </header>
+    <main>
+      <section id="tribute" class="tribute scroll-reveal">
+        <p class="overline">ADAUGĂ-ȚI NUMELE PE PIATRĂ</p>
+        <h2>Scrie-ne un omagiu<br /><em>pentru tinerețea lui Daniel</em></h2>
+        <p class="sub">
+           Lasă câteva cuvinte, o fotografie și amintiri dragi din tinerețea lui Daniel. Omagiul tău va dăinui pe veci.
+        </p>
+        <form id="wishForm">
+          <label class="upload" for="photo">
+            <input
+              id="photo"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              hidden
+            />
+            <div id="uploadEmpty">
+              <div class="camera">▣</div>
+              <span>încarcă o fotografie</span>
+              <small>atinge pentru a alege o poză · JPG, PNG, WEBP sau GIF</small>
+            </div>
+            <img id="preview" alt="Selected photo preview" hidden />
+            <span class="change" id="changePhoto" hidden>Schimbă poza</span>
+          </label>
+          <label class="sr" for="message">Urarea ta de "La mulți ani"</label>
+          <textarea
+            id="message"
+            maxlength="1000"
+            required
+            placeholder="Scrie o urare de suflet, sfaturi și înțelepciuni pentru Daniel..."
+          ></textarea>
+          <div class="row">
+            <div>
+              <label for="name">NUMELE TĂU</label>
+              <input
+                id="name"
+                required
+                maxlength="60"
+                placeholder="Nume, poreclă, cum ți se zice ..."
+              />
+            </div>
+            <div>
+              <label for="relation">RELAȚIA</label>
+              <input
+                id="relation"
+                maxlength="40"
+                placeholder="Prieten, familie, cunoștință ..."
+              />
+            </div>
+          </div>
+          <p class="notice" id="status" role="status" aria-live="polite"></p>
+          <button type="submit" class="submit">
+            Sculptează mesajul meu în piatră &nbsp;
+          </button>
+        </form>
+      </section>
+      <section class="wall fade-in delay-6" id="wall scroll-reveal">
+        <p class="overline">LEGENDA LUI DANIEL VA CONTINUA</p>
+        <h3>Urări de la cei care <em>nu au ajuns</em> la 30 sau <em>au trecut cu bine peste</em>.</h3>
+        <p class="sub">
+          O colecție de amintiri îndoielnice, sfaturi bune și urări de bine.
+        </p>
+        <div id="wishes" class="grid"></div>
+        <p id="empty" class="empty">
+          Piatra așteaptă prima ei inscripție. Fii primul care lasă o dorință.
+        </p>
+      </section>
+    </main>
+    <footer>
+      ✝ &nbsp; RIP 20s &nbsp; ✝<small
+        >Treizeci de ani fericiți · Făcut cu dragoste pentru Daniel</small
+      >
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
