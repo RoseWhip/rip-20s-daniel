@@ -686,3 +686,109 @@ a:focus-visible {
         transform: none;
     }
 }
+
+/* =========================
+   ENGRAVED STONE TOAST
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+
+    width: min(420px, calc(100% - 32px));
+    padding: 18px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background: rgba(43, 47, 50, 0.96);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(200, 200, 200, 0.2);
+    border-left: 3px solid #a73523;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px rgba(255, 255, 255, 0.08);
+
+    border-radius: 4px;
+
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0.4s;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.toast-icon {
+    font-size: 28px;
+    color: #c7b6a9;
+}
+
+.toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.toast-title {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: #e0d7cf;
+}
+
+.toast-message {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #b8b9b8;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #aeb0b1;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.toast-close:hover {
+    color: white;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .toast {
+        top: 15px;
+        padding: 15px;
+    }
+
+    .toast-message {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        transition: none;
+    }
+}

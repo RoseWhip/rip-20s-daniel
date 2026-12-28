@@ -44,7 +44,7 @@ function render(wishes) {
 async function loadWishes() {
   const { data, error } = await db.from('wishes')
     .select('name,relation,message,photo_url,created_at')
-    .eq('approved', true).order('created_at', { ascending: false }).limit(200);
+    .eq('approved', true).order('created_at', { ascending: true }).limit(200);
   if (error) throw error;
   render(data || []);
 }
@@ -108,6 +108,10 @@ form.addEventListener('submit', async event => {
       photoUrl = db.storage.from(BUCKET).getPublicUrl(photoPath).data.publicUrl;
     }
     status('Saving your tribute…');
+    showToast(
+        "✧   ✝   ✧",
+        "Mesajul tău se salvează..."
+    );
     const { error: insertError } = await db.from('wishes').insert({
       name, relation: relation || null, message, photo_url: photoUrl
     });
@@ -129,7 +133,13 @@ async function initialize() {
     const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
     db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     await loadWishes();
-    status('No sign-up needed. Your tribute will appear after approval.');
+
+    showToast(
+        "MULȚUMIM",
+        "Mesajul tău a fost salvat. Va apărea după aprobare"
+    );
+
+    status('Nu este necesară înregistrarea. Mesajul tău va apărea după aprobare.');
   } catch (error) { console.error(error); status('Could not load wishes. Check your Supabase settings and connection.'); }
 }
 initialize();
@@ -142,3 +152,26 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .1 });
   document.querySelectorAll('.scroll-reveal').forEach(element => observer.observe(element));
 } else document.querySelectorAll('.scroll-reveal').forEach(element => element.classList.add('visible'));
+
+let toastTimeout;
+
+function showToast(title, message) {
+    const toast = document.getElementById("toast");
+
+    toast.querySelector(".toast-title").textContent = title;
+    toast.querySelector(".toast-message").textContent = message;
+
+    clearTimeout(toastTimeout);
+
+    toast.classList.add("show");
+
+    toastTimeout = setTimeout(() => {
+        hideToast();
+    }, 4000);
+}
+
+function hideToast() {
+    const toast = document.getElementById("toast");
+    toast.classList.remove("show");
+}
+
