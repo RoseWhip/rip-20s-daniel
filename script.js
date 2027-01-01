@@ -90,7 +90,7 @@ form.addEventListener('submit', async event => {
   const name = document.querySelector('#name').value.trim();
   const message = document.querySelector('#message').value.trim();
   const relation = document.querySelector('#relation').value.trim();
-  if (!name || !message || name.length > 60 || message.length > 6000 || relation.length > 40) {
+  if (!name || !message || name.length > 60 || message.length > 2000 || relation.length > 40) {
     status('Please enter a valid name and message.'); return;
   }
   submitButton.disabled = true;
